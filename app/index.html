@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Justmake</title>
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<script src="lib/blockly_compressed.js"></script>
+<script src="lib/blocks_compressed.js"></script>
+<script src="lib/javascript_compressed.js"></script>
+<script src="lib/blockly_th.js"></script>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+</head>
+<body data-mode="3d">
+<header id="topbar">
+  <div class="logo">Just<span>make</span><small>0.1.0</small></div>
+  <button id="btn-new" class="btn primary" title="สร้างโปรเจกต์ใหม่">＋ ใหม่</button>
+  <button id="btn-open" class="btn" title="เปิดไฟล์ (Ctrl+O)">📂 เปิด</button>
+  <button id="btn-save" class="btn" title="บันทึก (Ctrl+S)">💾 บันทึก</button>
+  <button id="btn-saveas" class="btn ghost" title="บันทึกเป็นไฟล์ใหม่ (Ctrl+Shift+S)">บันทึกเป็น…</button>
+  <input id="project-name" spellcheck="false" title="ชื่อโปรเจกต์">
+  <span id="save-state"></span>
+  <button id="btn-export" class="btn" title="ส่งออกเกมเป็นเว็บ / .exe / APK">📤 ส่งออก</button>
+  <div class="spacer"></div>
+  <button id="btn-help" class="btn ghost">❓ วิธีใช้</button>
+</header>
+<main>
+  <section id="code-panel">
+    <div id="code-head">กำลังเขียนโค้ดของ <b id="code-owner"></b></div>
+    <div id="blockly"></div>
+  </section>
+  <section id="right">
+    <div id="stage-panel">
+      <div id="stage-bar">
+        <button id="btn-play" class="flag" title="เล่น (F5)">🏁</button>
+        <button id="btn-stop" class="stopbtn" title="หยุด (Esc)">⏹</button>
+        <span id="mode-badge">3D</span>
+        <div class="tools">
+          <button id="tool-translate" class="tool on" title="ย้าย (W)">✥ ย้าย</button>
+          <button id="tool-rotate" class="tool" title="หมุน (E)">⟳ หมุน</button>
+          <button id="tool-scale" class="tool" title="ย่อ/ขยาย (R)">⤢ ขนาด</button>
+          <button id="tool-snap" class="tool on" title="จัดให้ลงตารางกริด">▦ กริด</button>
+          <button id="tool-focus" class="tool" title="โฟกัสของที่เลือก (F)">◎</button>
+        </div>
+        <div class="spacer"></div>
+        <button id="btn-layout" class="tool" title="ขยาย/ย่อพื้นที่ฉาก">⇔</button>
+        <button id="btn-full" class="tool" title="เต็มจอ">⛶</button>
+      </div>
+      <div id="viewport">
+        <div id="overlay"></div>
+        <div id="monitors"></div>
+        <div id="game-over" hidden><div>จบเกม</div><button id="game-over-replay">🏁 เล่นอีกครั้ง</button></div>
+      </div>
+    </div>
+    <div id="lib-wrap">
+      <div class="panel-title">🧰 คลังของ <small>— ลากไปวางในฉาก หรือคลิกเพื่อเพิ่ม</small></div>
+      <div id="library"></div>
+    </div>
+    <div id="bottom">
+      <div id="objects-wrap">
+        <div class="panel-title">📦 วัตถุ</div>
+        <div id="objects"></div>
+      </div>
+      <div id="props"></div>
+    </div>
+  </section>
+</main>
+<div id="toasts"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

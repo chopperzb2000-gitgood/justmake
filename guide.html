@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือ Justmake 0.1.0</title>
+<meta name="description" content="Justmake โปรแกรมสร้างเกม 2D และ 3D ด้วยการลากบล็อกแบบ Scratch ภาษาไทย ลากของเข้าฉาก ต่อบล็อก แล้วส่งออกเป็นเว็บ Windows หรือ Android">
+<meta name="theme-color" content="#4a4cf0">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Justmake — สร้างเกม 2D และ 3D ด้วยการลากบล็อก">
+<meta property="og:description" content="ลากของเข้าฉาก ต่อบล็อกแบบ Scratch แล้วส่งออกเกมไปเล่นบนเว็บ Windows หรือ Android">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html#top"><img src="img/icon.svg" alt="" width="34" height="34"><b>Just</b>make<span class="ver">0.1.0</span></a>
+    <nav class="links">
+      <a href="index.html#features">ความสามารถ</a>
+      <a href="index.html#how">ใช้งานยังไง</a>
+      <a href="index.html#export">ส่งออกเกม</a>
+      <a href="index.html#download">ดาวน์โหลด</a>
+      <a href="guide.html">คู่มือ</a>
+    </nav>
+    <a class="btn small primary" href="app/">เปิดในเว็บ</a>
+  </div>
+</header>
+<main class="doc"><div class="wrap narrow">
+<h1>Justmake 0.1.0: สร้างเกมด้วยการลากบล็อก (2D / 3D)</h1>
+<p>ดับเบิลคลิก <code>Justmake.exe</code> ได้เลย ไม่ต้องติดตั้งอะไรเพิ่ม (ใช้ได้กับ Windows 10/11)</p>
+<h2>เริ่มต้น</h2>
+<p>กด <b>＋ ใหม่</b> แล้วเลือกแบบที่ต้องการ</p>
+<table><thead><tr><th>แม่แบบ</th><th>มีอะไรให้</th></tr></thead><tbody><tr><td>🧊 3D ว่างเปล่า</td><td>พื้นและตัวละครที่เดินได้ทันที</td></tr><tr><td>🌋 3D Obby</td><td>กระโดดข้ามแท่นเหนือลาวา เก็บเหรียญ และมีแท่นที่เลื่อนไปมา</td></tr><tr><td>🖼️ 2D ว่างเปล่า</td><td>เวทีแบบ Scratch ขนาด 480×360</td></tr><tr><td>👻 2D หนีผี</td><td>เกมเก็บเหรียญหนีผี</td></tr></tbody></table>
+<h2>หน้าจอ</h2>
+<ul><li><b>ซ้าย = บล็อกโค้ด</b>: เลือกหมวดแล้วลากบล็อกมาต่อกัน วัตถุแต่ละชิ้นมีสคริปต์ของตัวเองเหมือน Scratch</li><li><b>ขวาบน = ฉาก</b>: กด 🏁 (หรือ F5) เพื่อเล่น และกด ⏹ (หรือ Esc) เพื่อหยุด</li><li><b>คลังของ</b>: มี Part, Ball, Cylinder, Wedge (ทางลาด), Human, Tree, Coin, Flag, Emoji, Text และ Light <b>ลากไปวางในฉาก</b> หรือคลิกเพื่อเพิ่ม</li><li><b>วัตถุ</b>: รายการของทั้งหมดในฉาก คลิกเพื่อเลือกและเขียนโค้ดให้ชิ้นนั้น ปุ่ม ⧉ คือทำซ้ำ ปุ่ม 🗑 คือลบ</li><li><b>คุณสมบัติ</b>: ชื่อ สี ตำแหน่ง การหมุน ขนาด ความโปร่งใส<ul><li><b>ยึดอยู่กับที่</b>: ติ๊กไว้ = ลอยอยู่กับที่ ไม่ติ๊ก = ตกลงตามแรงโน้มถ่วง</li><li><b>ชนได้</b>: ไม่ติ๊ก = เดินทะลุได้</li></ul></li></ul>
+<h2>นำเข้ารูปและโมเดล 3D ของตัวเอง</h2>
+<ul><li>กด <b>📥 นำเข้า</b> ในคลังของ หรือ <b>ลากไฟล์จากเครื่องมาวางในฉาก</b>ได้เลย (ทีละหลายไฟล์ก็ได้)</li><li>ไฟล์รูปที่ใช้ได้: PNG, JPG, GIF, WebP, BMP (พื้นหลังโปร่งใสของ PNG ก็ใช้ได้)</li><li>ไฟล์โมเดลที่ใช้ได้: <b>GLB</b> (แนะนำ), GLTF, OBJ, FBX, STL<ul><li>GLTF ต้องเป็นแบบไฟล์เดียว ถ้ามีไฟล์ .bin หรือรูปแยกออกมา ให้แปลงเป็น .glb ก่อน</li><li>OBJ และ STL ไม่มีสีในไฟล์ ให้ตั้งสีเองในช่องคุณสมบัติ</li></ul></li><li>ไฟล์ที่นำเข้าจะ<b>ถูกเก็บไว้ในไฟล์ .wt</b> ด้วย ส่งไฟล์ .wt ไฟล์เดียวให้เพื่อนก็เปิดเล่นได้เลย</li><li>ไฟล์ที่นำเข้าแล้วจะอยู่ท้ายคลังของ ลากไปวางกี่ชิ้นก็ได้ ถ้าจะลบ ให้ชี้ที่ไฟล์แล้วกด ✕</li><li><b>ลายพื้นผิว</b>: เลือก Part, Ball, Cylinder หรือ Wedge แล้วตั้ง "ลายพื้นผิว" เป็นรูปที่นำเข้า เช่น ลายอิฐหรือลายไม้ รูปจะปูซ้ำเป็นแผ่น ๆ ให้เอง</li><li>ปุ่ม <b>↺ ขนาดตามไฟล์</b> ใช้คืนสัดส่วนเดิมของรูปหรือโมเดล</li><li>บล็อกในหมวดรูปลักษณ์:<ul><li><b>เปลี่ยนรูป/โมเดลเป็น …</b> และ <b>รูป/โมเดลถัดไป</b> ใช้สลับรูปเหมือนชุดตัวละครใน Scratch เช่น ทำแอนิเมชันเดิน</li><li><b>เล่นแอนิเมชัน …</b> และ <b>หยุดแอนิเมชัน</b> ใช้กับโมเดลที่มีท่าทางในไฟล์ (GLB/FBX)</li><li>โมเดลที่มีแอนิเมชันจะเล่นท่าแรกเองตอนกด 🏁 ถ้าไม่ต้องการ ให้ปิดได้ในช่องคุณสมบัติ</li></ul></li></ul>
+<h2>ส่งออกเกมให้คนอื่นเล่น (📤 ส่งออก)</h2>
+<p>กดปุ่ม <b>📤 ส่งออก</b> ที่แถบด้านบน แล้วเลือกไอคอน (สร้างให้อัตโนมัติ หรือใช้รูปที่นำเข้าไว้ก็ได้)</p>
+<table><thead><tr><th>แบบ</th><th>ได้อะไร</th><th>วิธีเล่น</th></tr></thead><tbody><tr><td>🌐 เว็บ</td><td>ไฟล์ <code>.html</code> ไฟล์เดียว</td><td>ดับเบิลคลิกเปิดในเบราว์เซอร์ หรืออัปโหลดขึ้น itch.io / Netlify</td></tr><tr><td>🪟 Windows</td><td>ไฟล์ <code>.exe</code> ไฟล์เดียว</td><td>ดับเบิลคลิกเล่นได้เลย</td></tr><tr><td>🤖 Android</td><td>ไฟล์ <code>.apk</code></td><td>ส่งไฟล์เข้ามือถือแล้วแตะติดตั้ง (ต้องอนุญาต "ติดตั้งแอปที่ไม่รู้จัก")</td></tr><tr><td>🍎 iPhone/iPad</td><td>ใช้ไฟล์เว็บ</td><td>อัปโหลดไฟล์ <code>.html</code> ขึ้นเว็บ เปิดใน Safari → ปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม"</td></tr></tbody></table>
+<ul><li>บนมือถือจะมี<b>จอยสติ๊ก</b>ทางซ้าย กับ<b>ปุ่มกระโดด</b>และปุ่มอื่นที่เกมใช้ทางขวาให้เอง</li><li>Android: ส่งออกเกมเดิมซ้ำแล้วติดตั้งทับของเก่าได้ (ถ้าใช้ชื่อแพ็กเกจเดิม) อย่าลบไฟล์ <code>android-signing-key.json</code> ในโฟลเดอร์ <code>%APPDATA%\Justmake</code> ถ้าลบไปจะติดตั้งทับแอปเดิมไม่ได้ ต้องถอนแอปเก่าออกก่อน</li><li>Android จะเตือนว่า "แอปจากแหล่งที่ไม่รู้จัก" เพราะไม่ได้มาจาก Play Store เป็นเรื่องปกติ</li><li>iOS: Apple ไม่ให้สร้างแอปบน Windows ต้องใช้ Mac + Xcode และบัญชีนักพัฒนาของ Apple ทางที่ใช้ได้คือผ่านเว็บตามตารางด้านบน</li></ul>
+<h2>ให้ตัวละครถือของ (ปืน ดาบ หมวก)</h2>
+<p>ใส่สคริปต์ให้ของชิ้นนั้นว่า <b>เมื่อคลิก 🏁 → ทำซ้ำตลอดไป → ไปที่ [ผู้เล่น]</b> ของที่ "ไปที่" วัตถุอื่นซ้ำทุกเฟรม จะติดตัวไปด้วยและไม่ดันตัวละคร แต่บล็อก "แตะ" ยังตรวจเจออยู่</p>
+<h2>ปรับของในฉาก</h2>
+<ul><li>คลิกของแล้วลากเพื่อย้ายไปตามพื้น</li><li>ปุ่ม <b>ย้าย / หมุน / ขนาด</b> (คีย์ลัด W / E / R) ใช้ปรับให้ละเอียด</li><li>▦ <b>กริด</b> ทำให้ของวางลงช่องพอดี ◎ (หรือ F) คือโฟกัสไปที่ของที่เลือก</li><li>มุมกล้อง 3D: ลากเมาส์ซ้ายบนที่ว่างเพื่อหมุนมุม ลากด้วยคลิกขวาเพื่อเลื่อน และใช้ล้อเมาส์ซูม</li></ul>
+<h2>ตอนเล่นเกม 3D</h2>
+<p>เดินด้วย WASD หรือลูกศร กดเว้นวรรคเพื่อกระโดด ลากเมาส์เพื่อหมุนกล้อง (ตัวละครต้องมีบล็อก <b>ควบคุมด้วยคีย์บอร์ด</b> และ <b>ให้กล้องติดตามฉัน</b> อยู่ในหมวดฟิสิกส์และกล้อง)</p>
+<h2>หมวดบล็อก</h2>
+<p>เหตุการณ์ · เคลื่อนที่ · รูปลักษณ์ · เสียง · ควบคุม (มีโคลนด้วย) · ตรวจจับ · ตัวดำเนินการ · ตัวแปร · ฟิสิกส์ · กล้อง</p>
+<h2>บันทึก</h2>
+<ul><li><b>Ctrl+S</b> บันทึกเป็นไฟล์ <code>.wt</code> และ <b>Ctrl+O</b> เปิดไฟล์</li><li>ถ้าโปรแกรมปิดไปก่อนบันทึก ให้กด <b>＋ ใหม่ → ♻️ กู้งานล่าสุด</b></li><li>อยากดับเบิลคลิกไฟล์ <code>.wt</code> แล้วเปิดเลย: คลิกขวาที่ไฟล์ → Open with → เลือก <code>Justmake.exe</code></li></ul>
+</div></main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html#top"><img src="img/icon.svg" alt="" width="28" height="28"><b>Just</b>make</a>
+    <span>เวอร์ชัน 0.1.0 · สร้างเกมด้วยการลากบล็อก</span>
+    <nav><a href="app/">เปิดในเว็บ</a><a href="guide.html">คู่มือ</a><a href="index.html#download">ดาวน์โหลด</a></nav>
+  </div>
+</footer>
+</body>
+</html>

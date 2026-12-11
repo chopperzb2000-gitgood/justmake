@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เกม</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!--WT:HEAD-->
+<link rel="stylesheet" href="css/player.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+<!--/WT:HEAD-->
+</head>
+<body>
+<div id="viewport">
+  <div id="overlay"></div>
+  <div id="monitors"></div>
+  <div id="game-over" hidden><div>จบเกม</div><button id="replay">🏁 เล่นอีกครั้ง</button></div>
+</div>
+<div id="loading">กำลังโหลด…</div>
+<div id="start" hidden>
+  <div id="title"></div>
+  <button id="start-btn">▶ เล่น</button>
+  <div id="made">สร้างด้วย Justmake</div>
+</div>
+<div id="toasts"></div>
+<!--WT:BODY-->
+<script type="module" src="js/player.js"></script>
+<!--/WT:BODY-->
+</body>
+</html>
