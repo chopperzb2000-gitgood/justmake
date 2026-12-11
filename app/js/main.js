@@ -1,6 +1,7 @@
 // Justmake — โปรแกรมสร้างเกมแบบลากบล็อก (2D/3D)
 // © 2026 กฤษณ์กมล สงวนลิขสิทธิ์ ห้ามลอกเลียนแบบ
 import { APP_NAME, VERSION, AUTHOR, COPYRIGHT } from './version.js';
+import { isTouchDevice, gameKeys, createTouchControls } from './touch.js';
 /* global Blockly */
 import * as THREE from 'three';
 import { TYPES, LIB_ORDER, makeObjectData, newId, setColor, setOpacity, applyTransform, assetSize } from './objects.js';
@@ -140,6 +141,7 @@ class Studio {
       this.ws.clear();
       if (o && o.blocks) Blockly.serialization.workspaces.load(o.blocks, this.ws);
       this.ensureVars();
+      if (this.scriptsOverlap()) { this.ws.cleanUp(); if (o) o.blocks = Blockly.serialization.workspaces.save(this.ws); }
     } catch (e) {
       console.error(e);
       this.toast('โหลดบล็อกไม่สำเร็จ: ' + e.message, true);
@@ -150,6 +152,7 @@ class Studio {
     this.ws.clearUndo();
     this.ws.scrollCenter();
     $('#code-owner').textContent = o ? `${o.id === 'stage' ? '🎬' : TYPES[o.type]?.icon || ''} ${o.name}` : '';
+    $('#mtabs [data-tab="code"] span').textContent = o ? `โค้ดของ ${o.name}` : 'โค้ด';
   }
 
   // ---------------------------------------------------------------- project
@@ -448,9 +451,36 @@ class Studio {
     if (!live) this.markDirty();
   }
 
+  // สคริปต์ทับกันอยู่ไหม (ถ้าทับ จะจัดเรียงให้อ่านง่าย)
+  scriptsOverlap() {
+    const r = this.ws.getTopBlocks(false).map(b => b.getBoundingRectangle());
+    for (let a = 0; a < r.length; a++) for (let b = a + 1; b < r.length; b++) {
+      if (r[a].left < r[b].right && r[b].left < r[a].right && r[a].top < r[b].bottom && r[b].top < r[a].bottom) return true;
+    }
+    return false;
+  }
+
+  // แท็บบนจอแคบ (iPhone / iPad แนวตั้ง)
+  setTab(tab) {
+    document.body.dataset.tab = tab;
+    for (const b of document.querySelectorAll('#mtabs button')) b.classList.toggle('on', b.dataset.tab === tab);
+    if (tab === 'code') requestAnimationFrame(() => {
+      Blockly.svgResize(this.ws);
+      // เปิดโค้ดของวัตถุใหม่: บนจอแคบย่อลงนิด แล้วเลื่อนให้เห็นมุมซ้ายบนของโค้ด
+      if (this.codeTabFor !== this.selectedId) {
+        this.codeTabFor = this.selectedId;
+        if (innerWidth < 600 && this.ws.scale > 0.75) this.ws.setScale(0.75);
+        const c = this.ws.getMetricsManager().getContentMetrics();
+        if (c.width) this.ws.scroll(-(c.left - 16), -(c.top - 16)); // มุมซ้ายบนของโค้ดอยู่ในจอ
+      }
+    });
+  }
+
   // ---------------------------------------------------------------- play
   play() {
     if (!this.project) return;
+    if (document.body.dataset.tab === 'code') this.setTab('stage');
+    $('#right').scrollTop = 0;
     if (this.runtime) this.stop();
     this.saveWorkspace();
     document.activeElement?.blur?.();
@@ -461,6 +491,7 @@ class Studio {
     try {
       this.runtime = new Runtime(this);
       this.runtime.start();
+      if (isTouchDevice()) this.removeTouch = createTouchControls($('#viewport'), gameKeys(this.project));
     } catch (e) {
       console.error(e);
       this.toast('เริ่มเกมไม่ได้: ' + e.message, true);
@@ -469,6 +500,8 @@ class Studio {
   }
 
   stop() {
+    this.removeTouch?.();
+    this.removeTouch = null;
     if (this.runtime) this.runtime.stop();
     this.runtime = null;
     this.editor.setPlaying(false);
@@ -503,11 +536,7 @@ class Studio {
       o.blocks = null;
     }
     // ปุ่มบนจอมือถือ: ปุ่มที่เกมนี้ใช้
-    const keys = new Set();
-    const scan = JSON.stringify(this.project);
-    for (const m of scan.matchAll(/"KEY":"([^"]+)"/g)) keys.add(m[1]);
-    if (scan.includes('"type":"wt_control"')) keys.add('space');
-    P.touchKeys = [...keys];
+    P.touchKeys = gameKeys(this.project);
     return P;
   }
 
@@ -543,6 +572,8 @@ class Studio {
     $('#btn-save').onclick = () => this.save(false);
     $('#btn-saveas').onclick = () => this.save(true);
     $('#btn-play').onclick = () => this.play();
+    for (const b of document.querySelectorAll('#mtabs button')) b.onclick = () => this.setTab(b.dataset.tab);
+    if (!$('#stage-panel').requestFullscreen) $('#btn-full').style.display = 'none'; // iPhone ไม่มีโหมดเต็มจอ
     $('#btn-stop').onclick = () => this.stop();
     $('#btn-full').onclick = () => {
       const st = $('#stage-panel');
@@ -608,6 +639,7 @@ class Studio {
         e.dataTransfer.effectAllowed = 'copy';
       });
       tile.addEventListener('click', () => this.addObject(type, this.editor.viewCenter()));
+      this.touchDrag(tile, t.icon, (at) => this.addObject(type, this.editor.dropPoint(at, type)));
       lib.append(tile);
     }
     // ของที่นำเข้าเอง
@@ -628,8 +660,53 @@ class Studio {
         ev.dataTransfer.effectAllowed = 'copy';
       });
       tile.addEventListener('click', () => this.addAssetObject(a.id, this.editor.viewCenter()));
+      this.touchDrag(tile, a.kind === 'image' ? '🖼️' : '📦', (at) => this.addAssetObject(a.id, this.editor.dropPoint(at)));
       lib.append(tile);
     }
+  }
+
+  // ลากของจากคลังด้วยนิ้ว (iPad / iPhone ไม่รองรับการลากแบบเมาส์)
+  // ปัดซ้าย-ขวา = เลื่อนคลัง • ลากขึ้น = หยิบของไปวางในฉาก
+  touchDrag(tile, icon, onDrop) {
+    let start = null, ghost = null;
+    const vp = $('#viewport');
+    const inside = (e) => {
+      const r = vp.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    };
+    const end = () => {
+      ghost?.remove();
+      ghost = null; start = null;
+      vp.classList.remove('dropping');
+    };
+    tile.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || this.runtime) return;
+      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    });
+    tile.addEventListener('pointermove', e => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!ghost) {
+        if (Math.hypot(dx, dy) < 10) return;
+        if (Math.abs(dx) > Math.abs(dy)) { start = null; return; } // ปัดซ้าย-ขวา: ปล่อยให้เลื่อนคลัง
+        ghost = h('div', { class: 'drag-ghost' }, icon);
+        document.body.append(ghost);
+        try { tile.setPointerCapture(e.pointerId); } catch (err) { /* ไม่เป็นไร */ }
+      }
+      e.preventDefault();
+      ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      vp.classList.toggle('dropping', inside(e));
+    });
+    tile.addEventListener('pointerup', e => {
+      if (!ghost) { start = null; return; }
+      const ok = inside(e);
+      end();
+      this.suppressClick = true;
+      setTimeout(() => { this.suppressClick = false; }, 300);
+      if (ok) onDrop({ clientX: e.clientX, clientY: e.clientY });
+    });
+    tile.addEventListener('pointercancel', end);
+    tile.addEventListener('click', e => { if (this.suppressClick) e.stopImmediatePropagation(); }, true);
   }
 
   renderObjects() {

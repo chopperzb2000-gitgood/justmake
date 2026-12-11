@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <title>Justmake</title>
 <link rel="icon" href="icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5563ff">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Justmake">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="css/style.css">
 <script src="lib/blockly_compressed.js"></script>
 <script src="lib/blocks_compressed.js"></script>
@@ -12,18 +19,18 @@
 <script src="lib/blockly_th.js"></script>
 <script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
 </head>
-<body data-mode="3d">
+<body data-mode="3d" data-tab="stage">
 <header id="topbar">
   <div class="logo" title="Justmake 0.2.0 โดย กฤษณ์กมล">Just<span>make</span><small>0.2.0</small></div>
-  <button id="btn-new" class="btn primary" title="สร้างโปรเจกต์ใหม่">＋ ใหม่</button>
-  <button id="btn-open" class="btn" title="เปิดไฟล์ (Ctrl+O)">📂 เปิด</button>
-  <button id="btn-save" class="btn" title="บันทึก (Ctrl+S)">💾 บันทึก</button>
+  <button id="btn-new" class="btn primary" title="สร้างโปรเจกต์ใหม่">＋<span class="lbl"> ใหม่</span></button>
+  <button id="btn-open" class="btn" title="เปิดไฟล์ (Ctrl+O)">📂<span class="lbl"> เปิด</span></button>
+  <button id="btn-save" class="btn" title="บันทึก (Ctrl+S)">💾<span class="lbl"> บันทึก</span></button>
   <button id="btn-saveas" class="btn ghost" title="บันทึกเป็นไฟล์ใหม่ (Ctrl+Shift+S)">บันทึกเป็น…</button>
   <input id="project-name" spellcheck="false" title="ชื่อโปรเจกต์">
   <span id="save-state"></span>
-  <button id="btn-export" class="btn" title="ส่งออกเกมเป็นเว็บ / .exe / APK">📤 ส่งออก</button>
+  <button id="btn-export" class="btn" title="ส่งออกเกมเป็นเว็บ / .exe / APK">📤<span class="lbl"> ส่งออก</span></button>
   <div class="spacer"></div>
-  <button id="btn-help" class="btn ghost">❓ วิธีใช้</button>
+  <button id="btn-help" class="btn ghost" title="วิธีใช้">❓<span class="lbl"> วิธีใช้</span></button>
 </header>
 <main>
   <section id="code-panel">
@@ -54,7 +61,7 @@
       </div>
     </div>
     <div id="lib-wrap">
-      <div class="panel-title">🧰 คลังของ <small>— ลากไปวางในฉาก หรือคลิกเพื่อเพิ่ม</small></div>
+      <div class="panel-title">🧰 คลังของ <small class="hint-mouse">— ลากไปวางในฉาก หรือคลิกเพื่อเพิ่ม</small><small class="hint-touch">— แตะเพื่อเพิ่ม หรือลากขึ้นไปวางในฉาก</small></div>
       <div id="library"></div>
     </div>
     <div id="bottom">
@@ -66,6 +73,10 @@
     </div>
   </section>
 </main>
+<nav id="mtabs">
+  <button data-tab="code">🧩<span>โค้ด</span></button>
+  <button data-tab="stage" class="on">🎮<span>ฉาก</span></button>
+</nav>
 <div id="toasts"></div>
 <script type="module" src="js/main.js"></script>
 </body>

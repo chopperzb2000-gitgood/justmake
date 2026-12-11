@@ -1,0 +1,15 @@
+{
+  "name": "Justmake",
+  "short_name": "Justmake",
+  "description": "สร้างเกม 2D และ 3D ด้วยการลากบล็อก",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5563ff",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
