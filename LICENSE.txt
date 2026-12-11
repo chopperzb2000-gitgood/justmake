@@ -1,0 +1,37 @@
+Justmake 0.1.0
+© 2026 กฤษณ์กมล — สงวนลิขสิทธิ์ทั้งหมด (All rights reserved)
+
+โปรแกรม Justmake รวมถึงโค้ด หน้าตาโปรแกรม ไอคอน ภาพ เว็บไซต์ และคู่มือ เป็นผลงานของ กฤษณ์กมล
+ห้ามลอกเลียนแบบ ห้ามคัดลอก ดัดแปลง นำไปเผยแพร่ซ้ำ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน
+โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรจากเจ้าของผลงาน
+
+ผู้ใช้ทั่วไปใช้งาน Justmake เพื่อสร้างเกมได้ และเกมที่ผู้ใช้สร้างเป็นของผู้ใช้เอง
+
+-----------------------------------------------------------------------
+ซอฟต์แวร์ของผู้อื่นที่ใช้ใน Justmake (Third-party software)
+ส่วนเหล่านี้ไม่ใช่ผลงานของ กฤษณ์กมล และใช้ตามสัญญาอนุญาตของเจ้าของแต่ละราย
+
+- Blockly — Copyright Google LLC — Apache License 2.0
+  https://github.com/google/blockly  ·  https://www.apache.org/licenses/LICENSE-2.0
+- three.js — Copyright 2010-2026 Three.js Authors — MIT License
+  https://github.com/mrdoob/three.js
+- cannon-es — Copyright (c) 2015 cannon.js Authors, (c) 2020 pmndrs — MIT License
+  https://github.com/pmndrs/cannon-es
+- pywebview (แอป Windows) — BSD 3-Clause License — https://github.com/r0x0r/pywebview
+
+MIT License (three.js, cannon-es):
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.

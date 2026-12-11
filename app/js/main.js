@@ -1,5 +1,6 @@
 // Justmake — โปรแกรมสร้างเกมแบบลากบล็อก (2D/3D)
-import { APP_NAME, VERSION } from './version.js';
+// © 2026 กฤษณ์กมล สงวนลิขสิทธิ์ ห้ามลอกเลียนแบบ
+import { APP_NAME, VERSION, AUTHOR, COPYRIGHT } from './version.js';
 /* global Blockly */
 import * as THREE from 'three';
 import { TYPES, LIB_ORDER, makeObjectData, newId, setColor, setOpacity, applyTransform, assetSize } from './objects.js';
@@ -822,7 +823,8 @@ class Studio {
     const auto = native() ? null : localStorage.getItem('wt_autosave');
     const content = h('div', {},
       h('div', { class: 'new-head' }, h('div', { class: 'logo big' }, 'Just', h('span', {}, 'make'), h('small', {}, VERSION)),
-        h('p', {}, 'สร้างเกมด้วยการลากบล็อก — เลือกจุดเริ่มต้น')),
+        h('p', {}, 'สร้างเกมด้วยการลากบล็อก — เลือกจุดเริ่มต้น'),
+        h('p', { class: 'by' }, `โดย ${AUTHOR}`)),
       h('h4', {}, '＋ สร้างโปรเจกต์ใหม่'),
       h('div', { class: 'tpls' }, ...TEMPLATES.map(card)),
       h('div', { class: 'new-foot' },
@@ -850,6 +852,7 @@ class Studio {
         h('li', {}, h('b', {}, 'เล่น: '), 'กด 🏁 (F5) • หยุด ⏹ (Esc) • ในเกม 3D ใช้ WASD/ลูกศรเดิน Space กระโดด ลากเมาส์หมุนกล้อง'),
         h('li', {}, h('b', {}, 'บันทึก: '), 'Ctrl+S • เปิด Ctrl+O • ทำซ้ำของ Ctrl+D • ลบของ Delete'),
       ),
+      h('p', { class: 'copyright' }, COPYRIGHT),
       h('button', { class: 'btn primary', onclick: () => this.closeModal() }, 'เข้าใจแล้ว')));
   }
 
